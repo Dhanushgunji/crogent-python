@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crogent"
+dynamic = ["version"]
+description = "Check that your AI agent really did what it said it did."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []  # standard library only
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Testing",
+]
+
+[tool.setuptools]
+packages = ["crogent"]
+
+[tool.setuptools.dynamic]
+version = { attr = "crogent.__version__" }
+
+
+[project.urls]
+Repository = "https://github.com/Dhanushgunji/crogent-python"
+Issues = "https://github.com/Dhanushgunji/crogent-python/issues"
