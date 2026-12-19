@@ -25,4 +25,4 @@ if run is not None:
 
 A passed run means the checks agree with the claim. A failed run means they disagree. Pending means verification is incomplete. Error means a check could not determine the outcome. Unchecked means the agent provided no checks.
 
-Use integer minor units for amounts. ₹100 is 10000 paise. Link a refund to its original payment ID when available. See [payments.py](../examples/payments.py) and [orders.py](../examples/orders.py).
+Use integer minor units for amounts. $100 USD is 10,000 cents. Link a refund to its original payment ID when available. See [payments.py](../examples/payments.py) and [orders.py](../examples/orders.py).

@@ -7,8 +7,8 @@ import crogent
 
 class SDKTests(unittest.TestCase):
     def test_payment(self):
-        self.assertEqual(crogent.razorpay_payment("pay_Test", 10000, "INR"),
-                         dict(type="razorpay_payment", payment_id="pay_Test", amount=10000, currency="INR"))
+        self.assertEqual(crogent.razorpay_payment("pay_Test", 10000, "USD"),
+                         dict(type="razorpay_payment", payment_id="pay_Test", amount=10000, currency="USD"))
 
     def test_refund(self):
         check = crogent.razorpay_refund("rfnd_Test", "pay_Test")

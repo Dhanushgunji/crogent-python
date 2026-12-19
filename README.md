@@ -1,62 +1,112 @@
-# Crogent for Python
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/crogent-logo-on-dark.svg">
+    <img src=".github/assets/crogent-logo.svg" width="192" alt="Crogent">
+  </picture>
+</p>
 
-[![SDK tests](https://github.com/Dhanushgunji/crogent-python/actions/workflows/tests.yml/badge.svg)](https://github.com/Dhanushgunji/crogent-python/actions/workflows/tests.yml)
-[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+<h1 align="center">Crogent Python SDK</h1>
 
-Your checkout agent says “Payment received.” Did the money actually go through?
+<p align="center">Check whether an agent’s actions match what it told the customer.</p>
 
-Crogent records what an agent told a customer and checks the result against a database, API or payment provider. This repository contains the Python client, examples and public issue tracker. The verification server and dashboard are private during early access.
+<p align="center">
+  <a href="https://github.com/Dhanushgunji/crogent-python/actions/workflows/tests.yml"><img alt="SDK tests" src="https://github.com/Dhanushgunji/crogent-python/actions/workflows/tests.yml/badge.svg"></a>
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-22863a"></a>
+</p>
 
-[Examples](examples) · [SDK guide](docs/guide.md) · [Report a bug](https://github.com/Dhanushgunji/crogent-python/issues/new/choose) · [Contribute](CONTRIBUTING.md)
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="docs/guide.md">Reference</a> ·
+  <a href="examples">Examples</a> ·
+  <a href="https://github.com/Dhanushgunji/crogent-python/issues">Issues</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+An agent says **“Your $100 payment went through.”** Crogent checks the transaction with the provider and records whether the evidence supports that message.
+
+## Installation
+
+Install the SDK from GitHub with Python 3.9+ and Git. It has no third-party runtime dependencies.
+
+```sh
+python -m pip install git+https://github.com/Dhanushgunji/crogent-python.git
+```
+
+## Quickstart
+
+Build a check locally. This step requires no account or payment credentials.
+
+```python
+import crogent
+
+payment = crogent.razorpay_payment("pay_Example", amount=10_000, currency="USD")
+print(payment)
+```
+
+The SDK represents $100 USD as 10,000 cents. The example creates a check definition and makes no network request.
+
+### Connect your agent
+
+If you have early access, set `CROGENT_API_URL` to your HTTPS server and `CROGENT_API_KEY` to your workspace key. Configure provider credentials on the server. For this example, use a Razorpay Test Mode payment denominated in USD.
+
+```python
+import os
+import crogent
+
+crogent.init(
+    api_url=os.environ["CROGENT_API_URL"],
+    api_key=os.environ["CROGENT_API_KEY"],
+    agent="checkout",
+)
+
+run_id = crogent.track(
+    action="collect_payment",
+    claim="Your $100 payment went through.",
+    claimed_success=True,
+    checks=[crogent.razorpay_payment(
+        os.environ["TEST_PAYMENT_ID"], amount=10_000, currency="USD"
+    )],
+)
+```
+
+A run ID confirms receipt. Verification happens separately. Use `crogent.get_run(run_id)` to read the latest verdict. If delivery is unconfirmed, `track` returns `None`.
+
+## Reading the verdict
+
+| Agent claimed success | Provider reports | Verdict |
+| --- | --- | --- |
+| $100 payment | Captured for $100 USD, no refunds | **Passed** |
+| $100 payment | Failed | **Failed** |
+| $100 refund | Processed for $100 USD against the original payment | **Passed** |
+| $100 refund | Failed | **Failed** |
+| $100 refund | Pending | **Pending** |
+| Either | Credentials rejected | **Error** |
+
+Never retry a payment or refund based only on an inconclusive check.
 
 ## Try it offline
 
-Python 3.9+ and Git are enough to build a check. The SDK has no runtime dependencies.
+Clone this repository to run the [examples](examples) from its root.
 
 ```sh
 git clone https://github.com/Dhanushgunji/crogent-python.git
 cd crogent-python
 python -m pip install .
 python examples/payments.py
+python examples/orders.py
 ```
 
-The example prints payment and refund check definitions. It makes no network requests and moves no money.
-
-## Connect an agent
-
-With early access, set `CROGENT_API_URL` to your HTTPS server and `CROGENT_API_KEY` to your workspace key. Configure the payment provider on the server. Replace the sample payment ID with the ID from the transaction your agent handled.
-
-```python
-import os
-import crogent
-
-crogent.init(api_url=os.environ["CROGENT_API_URL"],
-             api_key=os.environ["CROGENT_API_KEY"], agent="checkout")
-
-run = crogent.track(
-    action="collect_payment",
-    claim="Your ₹100 payment went through.",
-    claimed_success=True,
-    checks=[crogent.razorpay_payment("pay_Example", amount=10000, currency="INR")],
-)
-```
-
-A run ID confirms receipt. Verification happens separately. Use `crogent.get_run(run)` to check the latest result. A missing run ID means delivery was unconfirmed.
-
-| Agent claimed success | Provider reports | Verdict |
-| --- | --- | --- |
-| ₹100 payment | Captured, matching amount and currency, no refund | Passed |
-| ₹100 payment | Failed | Failed |
-| ₹100 refund | Processed, matching payment and amount | Passed |
-| ₹100 refund | Failed | Failed |
-| ₹100 refund | Pending | Pending |
-| Either | Credentials rejected | Error |
-
-Razorpay support is for Test Mode. No provider credentials belong in agent payloads. Never retry a charge or refund based only on an inconclusive check.
+| Use case | Start here |
+| --- | --- |
+| Verify payments and refunds | [Payment checks](examples/payments.py) |
+| Check an order in a database | [Order checks](examples/orders.py) |
+| Query an API, run a named test or inspect a file | [SDK reference](docs/guide.md) |
 
 ## Community
 
-Use [Issues](https://github.com/Dhanushgunji/crogent-python/issues) for feedback and feature requests. Replace customer records with fictional examples. See [Security](SECURITY.md) for sensitive reports.
+[Request a feature or report a bug](https://github.com/Dhanushgunji/crogent-python/issues/new/choose) using fictional data. [Report security issues privately](SECURITY.md).
 
-The SDK and examples in this repository are [MIT licensed](LICENSE). Crogent is built by CodeLA.
+The [MIT license](LICENSE) covers this SDK and its examples. The verification server and dashboard source remain private during early access.
+
+Built by CodeLA.
