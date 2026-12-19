@@ -75,7 +75,7 @@ def _drop_none(check):
 
 
 def razorpay_payment(payment_id, amount=None, currency=None, order_id=None):
-    """Verify a captured Razorpay payment. Use integer minor units (paise for INR)."""
+    """Verify a captured Razorpay payment. Use integer minor units (cents for USD)."""
     return _drop_none({"type": "razorpay_payment", "payment_id": payment_id, "amount": amount,
                        "currency": currency, "order_id": order_id})
 
