@@ -16,11 +16,12 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Dhanushgunji/crogent">Crogent</a> ·
   <a href="https://crogent.codela.in/demo">Live demo</a> &middot;
-  <a href="https://github.com/Dhanushgunji/crogent-cookbook">Cookbook</a> &middot;
+  <a href="https://github.com/Dhanushgunji/crogent-examples">Examples</a> &middot;
   <a href="#quickstart">Quickstart</a> ·
+  <a href="https://github.com/Dhanushgunji/crogent/blob/main/docs/integrations.md">Integrations</a> ·
   <a href="docs/guide.md">Reference</a> ·
-  <a href="examples">Examples</a> ·
   <a href="https://github.com/Dhanushgunji/crogent-python/issues">Issues</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
@@ -89,7 +90,7 @@ Never retry a payment or refund based only on an inconclusive check.
 
 ## Try it offline
 
-Want to see a check fail and then pass? [Run the missing-order walkthrough](https://github.com/Dhanushgunji/crogent-cookbook#try-it-locally) with an in-memory SQLite database. The cookbook also includes Stripe and Razorpay examples using fictional records. You can [explore the live demo](https://crogent.codela.in/demo) in your browser.
+Want to see a check fail and then pass? [Run the missing-order walkthrough](https://github.com/Dhanushgunji/crogent-examples#try-it-locally) with an in-memory SQLite database. You can also compare Stripe and Razorpay outcomes using fictional records. You can [explore the live demo](https://crogent.codela.in/demo) in your browser.
 
 Clone this repository to run the [examples](examples) from its root.
 
