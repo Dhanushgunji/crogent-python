@@ -12,6 +12,7 @@
 <p align="center">
   <a href="https://github.com/Dhanushgunji/crogent-python/actions/workflows/tests.yml"><img alt="SDK tests" src="https://github.com/Dhanushgunji/crogent-python/actions/workflows/tests.yml/badge.svg"></a>
   <a href="https://pypi.org/project/crogent/"><img alt="Crogent on PyPI" src="https://img.shields.io/pypi/v/crogent.svg"></a>
+  <a href="https://github.com/marketplace/actions/crogent-verification"><img alt="Crogent Verification on GitHub Marketplace" src="https://img.shields.io/github/v/release/Dhanushgunji/crogent.svg?label=GitHub%20Marketplace&amp;logo=github&amp;color=24292f"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB">
   <a href="https://github.com/Dhanushgunji/crogent-python/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-22863a"></a>
 </p>
@@ -69,7 +70,7 @@ crogent file receipts/ORD-4121.pdf
 
 ### GitHub Actions
 
-Use [Dhanushgunji/crogent@v1](https://github.com/Dhanushgunji/crogent/blob/main/docs/github-action.md) to run CLI checks before a deployment. The action installs its own pinned CLI and reports a mismatch separately from an unavailable source. [Copy a working workflow](https://github.com/Dhanushgunji/crogent-examples/blob/main/.github/workflows/verify-order.yml).
+Use [Dhanushgunji/crogent@v1.0.1](https://github.com/marketplace/actions/crogent-verification) to run CLI checks before a deployment. The action installs its own pinned CLI and reports a mismatch separately from an unavailable source. [Copy a working workflow](https://github.com/Dhanushgunji/crogent-examples/blob/main/.github/workflows/verify-order.yml).
 
 ### Build a hosted check in Python
 

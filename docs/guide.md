@@ -9,7 +9,7 @@ crogent demo
 
 ## Connect an agent
 
-For CI checks on local evidence, use the [Crogent GitHub Action](https://crogent.codela.in/docs/github-action). The steps below cover hosted checks from Python.
+For CI checks on local evidence, use [Crogent Verification on GitHub Marketplace](https://github.com/marketplace/actions/crogent-verification). [Read the workflow guide](https://crogent.codela.in/docs/github-action). The steps below cover hosted checks from Python.
 
 Use the client in a server-side agent process. The server owns access to databases, files and providers.
 
