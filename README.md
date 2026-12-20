@@ -67,6 +67,10 @@ crogent file receipts/ORD-4121.pdf
 - File checks follow symlinks and verify regular-file existence only.
 - Use exit code **0** for a match, **1** for a mismatch and **2** for a usage or source error. Add `--json` for a list of results with `status` and `detail`. Argument errors print usage to stderr.
 
+### GitHub Actions
+
+Use [Dhanushgunji/crogent@v1](https://github.com/Dhanushgunji/crogent/blob/main/docs/github-action.md) to run CLI checks before a deployment. The action installs its own pinned CLI and reports a mismatch separately from an unavailable source. [Copy a working workflow](https://github.com/Dhanushgunji/crogent-examples/blob/main/.github/workflows/verify-order.yml).
+
 ### Build a hosted check in Python
 
 Create a check definition without sending it.
