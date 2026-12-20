@@ -1,5 +1,14 @@
 # SDK guide
 
+Install the CLI and SDK from [PyPI](https://pypi.org/project/crogent/) with Python 3.9 or newer. Run the local demo without a workspace.
+
+```sh
+pip install crogent
+crogent demo
+```
+
+## Connect an agent
+
 Use the client in a server-side agent process. The server owns access to databases, files and providers.
 
 | Helper | What it asks the server to check |

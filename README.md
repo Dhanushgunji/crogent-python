@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/Dhanushgunji/crogent-python/actions/workflows/tests.yml"><img alt="SDK tests" src="https://github.com/Dhanushgunji/crogent-python/actions/workflows/tests.yml/badge.svg"></a>
+  <a href="https://pypi.org/project/crogent/"><img alt="Crogent on PyPI" src="https://img.shields.io/pypi/v/crogent.svg"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB">
   <a href="https://github.com/Dhanushgunji/crogent-python/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-22863a"></a>
 </p>
@@ -30,10 +31,10 @@ An agent says **“Your order is confirmed.”** Check the order in SQLite, insp
 
 ## Installation
 
-Use Python 3.9+ in a virtual environment. The CLI and SDK ship together with no third-party runtime dependencies. For a published release use `pip install crogent`. To install directly from GitHub with Git, run
+Use Python 3.9+ in a virtual environment. The CLI and SDK ship together with no third-party runtime dependencies. Install both from [PyPI](https://pypi.org/project/crogent/).
 
 ```sh
-python -m pip install git+https://github.com/Dhanushgunji/crogent-python.git
+pip install crogent
 ```
 
 ## Quickstart
@@ -127,7 +128,7 @@ Clone this repository to run the [examples](https://github.com/Dhanushgunji/crog
 ```sh
 git clone https://github.com/Dhanushgunji/crogent-python.git
 cd crogent-python
-python -m pip install .
+pip install crogent
 python examples/payments.py
 python examples/orders.py
 ```
