@@ -16,6 +16,8 @@
 </p>
 
 <p align="center">
+  <a href="https://crogent.codela.in/demo">Live demo</a> &middot;
+  <a href="https://github.com/Dhanushgunji/crogent-cookbook">Cookbook</a> &middot;
   <a href="#quickstart">Quickstart</a> ·
   <a href="docs/guide.md">Reference</a> ·
   <a href="examples">Examples</a> ·
@@ -86,6 +88,8 @@ A run ID confirms receipt. Verification happens separately. Use `crogent.get_run
 Never retry a payment or refund based only on an inconclusive check.
 
 ## Try it offline
+
+Want to see a check fail and then pass? [Run the missing-order walkthrough](https://github.com/Dhanushgunji/crogent-cookbook#try-it-locally) with an in-memory SQLite database. The cookbook also includes Stripe and Razorpay examples using fictional records. You can [explore the live demo](https://crogent.codela.in/demo) in your browser.
 
 Clone this repository to run the [examples](examples) from its root.
 
