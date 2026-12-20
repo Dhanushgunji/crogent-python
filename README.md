@@ -1,18 +1,18 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/crogent-logo-on-dark.svg">
-    <img src=".github/assets/crogent-logo.svg" width="192" alt="Crogent">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dhanushgunji/crogent-python/main/.github/assets/crogent-logo-on-dark.svg">
+    <img src="https://raw.githubusercontent.com/Dhanushgunji/crogent-python/main/.github/assets/crogent-logo.svg" width="192" alt="Crogent">
   </picture>
 </p>
 
-<h1 align="center">Crogent Python SDK</h1>
+<h1 align="center">Crogent CLI &amp; Python SDK</h1>
 
 <p align="center">Check whether an agent’s actions match what it told the customer.</p>
 
 <p align="center">
   <a href="https://github.com/Dhanushgunji/crogent-python/actions/workflows/tests.yml"><img alt="SDK tests" src="https://github.com/Dhanushgunji/crogent-python/actions/workflows/tests.yml/badge.svg"></a>
   <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-3776AB">
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-22863a"></a>
+  <a href="https://github.com/Dhanushgunji/crogent-python/blob/main/LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-22863a"></a>
 </p>
 
 <p align="center">
@@ -21,16 +21,16 @@
   <a href="https://github.com/Dhanushgunji/crogent-examples">Examples</a> &middot;
   <a href="#quickstart">Quickstart</a> ·
   <a href="https://github.com/Dhanushgunji/crogent/blob/main/docs/integrations.md">Integrations</a> ·
-  <a href="docs/guide.md">Reference</a> ·
+  <a href="https://github.com/Dhanushgunji/crogent-python/blob/main/docs/guide.md">Reference</a> ·
   <a href="https://github.com/Dhanushgunji/crogent-python/issues">Issues</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a>
+  <a href="https://github.com/Dhanushgunji/crogent-python/blob/main/CONTRIBUTING.md">Contributing</a>
 </p>
 
-An agent says **“Your $100 payment went through.”** Crogent checks the transaction with the provider and records whether the evidence supports that message.
+An agent says **“Your order is confirmed.”** Check the order in SQLite, inspect a saved JSON response or look for a receipt. Local checks need no account, credentials or network connection.
 
 ## Installation
 
-Install the SDK from GitHub with Python 3.9+ and Git. It has no third-party runtime dependencies.
+Use Python 3.9+ in a virtual environment. The CLI and SDK ship together with no third-party runtime dependencies. For a published release use `pip install crogent`. To install directly from GitHub with Git, run
 
 ```sh
 python -m pip install git+https://github.com/Dhanushgunji/crogent-python.git
@@ -38,7 +38,37 @@ python -m pip install git+https://github.com/Dhanushgunji/crogent-python.git
 
 ## Quickstart
 
-Build a check locally. This step requires no account or payment credentials.
+```sh
+crogent demo
+```
+
+```text
+FAILED  ORD-4121  missing
+FAILED  ORD-4121  pending
+PASSED  ORD-4121  confirmed
+```
+
+The demo checks the same claim three times in a temporary in-memory database. It exits successfully when all three results match the expected sequence. If the command is outside your PATH, use `python -m crogent demo`.
+
+### Check your own evidence
+
+Replace the example paths with your files. Run from a trusted directory and use trusted local data.
+
+```sh
+crogent sqlite shop.db --table orders --where ref=ORD-4121 --where status=confirmed
+crogent json payment.json --field payment.status --equals captured
+crogent json payment.json --field payment.amount --equals 10000 --typed --json
+crogent file receipts/ORD-4121.pdf
+```
+
+- SQLite opens an existing database read-only. All conditions must match one row. Use simple identifiers and repeat `--where` for each equality.
+- JSON supports dotted keys and zero-based array positions like `items.0.status`. Values are strings unless `--typed` parses the expected value as JSON. A saved response only proves what was in that file.
+- File checks follow symlinks and verify regular-file existence only.
+- Use exit code **0** for a match, **1** for a mismatch and **2** for a usage or source error. Add `--json` for a list of results with `status` and `detail`. Argument errors print usage to stderr.
+
+### Build a hosted check in Python
+
+Create a check definition without sending it.
 
 ```python
 import crogent
@@ -92,7 +122,7 @@ Never retry a payment or refund based only on an inconclusive check.
 
 Want to see a check fail and then pass? [Run the missing-order walkthrough](https://github.com/Dhanushgunji/crogent-examples#try-it-locally) with an in-memory SQLite database. You can also compare Stripe and Razorpay outcomes using fictional records. You can [explore the live demo](https://crogent.codela.in/demo) in your browser.
 
-Clone this repository to run the [examples](examples) from its root.
+Clone this repository to run the [examples](https://github.com/Dhanushgunji/crogent-python/tree/main/examples) from its root.
 
 ```sh
 git clone https://github.com/Dhanushgunji/crogent-python.git
@@ -104,14 +134,14 @@ python examples/orders.py
 
 | Use case | Start here |
 | --- | --- |
-| Verify payments and refunds | [Payment checks](examples/payments.py) |
-| Check an order in a database | [Order checks](examples/orders.py) |
-| Query an API, run a named test or inspect a file | [SDK reference](docs/guide.md) |
+| Verify payments and refunds | [Payment checks](https://github.com/Dhanushgunji/crogent-python/blob/main/examples/payments.py) |
+| Check an order in a database | [Order checks](https://github.com/Dhanushgunji/crogent-python/blob/main/examples/orders.py) |
+| Query an API, run a named test or inspect a file | [SDK reference](https://github.com/Dhanushgunji/crogent-python/blob/main/docs/guide.md) |
 
 ## Community
 
-[Request a feature or report a bug](https://github.com/Dhanushgunji/crogent-python/issues/new/choose) using fictional data. [Report security issues privately](SECURITY.md).
+[Request a feature or report a bug](https://github.com/Dhanushgunji/crogent-python/issues/new/choose) using fictional data. [Report security issues privately](https://github.com/Dhanushgunji/crogent-python/blob/main/SECURITY.md).
 
-The [MIT license](LICENSE) covers this SDK and its examples. The verification server and dashboard source remain private during early access.
+The [MIT license](https://github.com/Dhanushgunji/crogent-python/blob/main/LICENSE) covers this SDK and its examples. The verification server and dashboard source remain private during early access.
 
 Built by CodeLA. ❤️

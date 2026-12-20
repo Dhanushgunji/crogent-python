@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crogent"
 dynamic = ["version"]
-description = "Check that your AI agent really did what it said it did."
+description = "Verify agent outcomes locally with SQLite, JSON and file checks, or track them with the Crogent Python SDK."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
@@ -16,6 +16,9 @@ classifiers = [
     "Topic :: Software Development :: Testing",
 ]
 
+[project.scripts]
+crogent = "crogent.cli:main"
+
 [tool.setuptools]
 packages = ["crogent"]
 
@@ -24,5 +27,7 @@ version = { attr = "crogent.__version__" }
 
 
 [project.urls]
+Homepage = "https://crogent.codela.in"
+Documentation = "https://github.com/Dhanushgunji/crogent-python#quickstart"
 Repository = "https://github.com/Dhanushgunji/crogent-python"
 Issues = "https://github.com/Dhanushgunji/crogent-python/issues"

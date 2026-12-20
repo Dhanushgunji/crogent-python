@@ -18,4 +18,4 @@ from .client import (db_row, file_exists, get_run, score_langfuse, init, json_fi
 
 __all__ = ["init", "track", "get_run", "score_langfuse", "db_row", "file_exists", "url_ok", "json_field", "test_passes",
            "razorpay_payment", "razorpay_refund", "stripe_refund", "stripe_payment", "record_matches"]
-__version__ = "0.6.0"
+__version__ = "0.7.0"
